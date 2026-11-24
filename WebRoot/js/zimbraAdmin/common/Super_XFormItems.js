@@ -2282,6 +2282,7 @@ SuperRepeat_XFormItem.prototype.initializeItems = function() {
 		removeButtonWidth:this.getInheritedProperty("removeButtonWidth"),
 		showAddOnNextRow:AjxUtil.isEmpty(this.getInheritedProperty("showAddOnNextRow")) ? true : this.getInheritedProperty("showAddOnNextRow"),
 		alwaysShowAddButton:false,
+		extraText:this.getInheritedProperty("extraText"),
 		updateElement:function(value) {
 			Super_XFormItem.updateCss.call(this,5);
 			Repeat_XFormItem.prototype.updateElement.call(this, value);

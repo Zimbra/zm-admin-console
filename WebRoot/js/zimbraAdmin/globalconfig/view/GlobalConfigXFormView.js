@@ -325,6 +325,16 @@ GlobalConfigXFormView.updateRetentionPolicy = function(form) {
     }
 }
 
+GlobalConfigXFormView.isMyNetworksEmpty = function () {
+    var isEmpty = (
+        this.getInstanceValue(ZaGlobalConfig.A_zimbraMtaMyNetworks) === null ||
+        this.getInstanceValue(ZaGlobalConfig.A_zimbraMtaMyNetworks) === undefined ||
+        this.getInstanceValue(ZaGlobalConfig.A_zimbraMtaMyNetworks) === "" ||
+        this.getInstanceValue(ZaGlobalConfig.A_zimbraMtaMyNetworks).length === 0
+    );
+    return isEmpty;
+}
+
 GlobalConfigXFormView.GENERAL_TAB_ATTRS = [ ZaGlobalConfig.A_zimbraMailPurgeSleepInterval,
         ZaGlobalConfig.A_zimbraFileUploadMaxSize, ZaGlobalConfig.A_zimbraGalMaxResults,
         ZaGlobalConfig.A_zimbraDefaultDomainName, ZaGlobalConfig.A_zimbraScheduledTaskNumThreads ];
@@ -873,11 +883,29 @@ GlobalConfigXFormView.myXFormModifier = function(xFormObject, entry) {
                             label : ZaMsg.Domain_zimbraDNSCheckHostname,
                             toolTipContent : ZaMsg.Domain_zimbraDNSCheckHostname
                         }, {
-                            ref : ZaGlobalConfig.A_zimbraMtaMyNetworks,
-                            type : _TEXTAREA_,
-                            label : ZaMsg.NAD_MTA_MyNetworks,
-                            msgName : ZaMsg.NAD_MTA_MyNetworks,
-                            width : 250
+                            ref: ZaGlobalConfig.A_zimbraMtaMyNetworks,
+                            type: _REPEAT_,
+                            label: ZaMsg.NAD_MTA_MyNetworks,
+                            msgName: ZaMsg.NAD_MTA_MyNetworks,
+                            addButtonLabel: ZaMsg.NAD_Add ,
+                            removeButtonLabel: ZaMsg.NAD_Remove,
+                            showAddButton: true,
+                            showRemoveButton: true,
+                            showAddOnNextRow: true,
+                            repeatInstance: "",
+                            items: [
+                                {
+                                    ref: ".",
+                                    type: _TEXTFIELD_,
+                                    label: null,
+                                    width: "250px"
+                                }
+                            ],
+                            extraText: {
+                                value: ZaMsg.MAT_MyNetworks_hint,
+                                cssClass: "hintText",
+                                width: "300px"
+                            }
                         },
 
                         {

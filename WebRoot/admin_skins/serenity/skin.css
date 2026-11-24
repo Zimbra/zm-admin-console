@@ -627,6 +627,10 @@ TD.gridGroupBodyLabel {
 	border-right:1px solid #E4E4E4;
 }
 
+.hintText {
+	@Text-disabled@
+}
+
 .grid_composite_table,
 .grid_xform_table {
 	border-spacing:0;
