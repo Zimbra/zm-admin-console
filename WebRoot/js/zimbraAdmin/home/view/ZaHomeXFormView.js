@@ -190,12 +190,16 @@ ZaHomeXFormView.getWarningPanelItem = function (xFormObject) {
     return xFormObject.items[0].items[0].items[0];
 }
 
+ZaHomeXFormView.getInfoPanelItem = function (xFormObject) {
+    return xFormObject.items[0].items[0].items[1];
+}
+
 ZaHomeXFormView.getHomeMaintenanceItem = function (xFormObject) {
-    return xFormObject.items[0].items[0].items[1].items[1];
+    return xFormObject.items[0].items[0].items[2].items[1];
 }
 
 ZaHomeXFormView.getHomeSetupItem = function (xFormObject) {
-    return xFormObject.items[0].items[0].items[2].items[0].items[1];
+    return xFormObject.items[0].items[0].items[3].items[0].items[1];
 }
 
 ZaHomeXFormView.getWarningPanelCol = function () {
@@ -304,6 +308,13 @@ ZaHomeXFormView.myXFormModifier = function(xFormObject, entry) {
                             {type:_OUTPUT_, value:ZaMsg.LBL_HomeLinkServerStatus, containerCssClass:"ZaLinkedItem",onClick: ZaHomeXFormView.onViewService}
                     ]}
             ]},
+            {
+                type: _GROUP_,
+                numCols: 1,
+                colSpan: "*",
+                containerCssClass: "ZaHomeInfoBanner",
+                items: [] // Populated by the Version Check Zimlet
+            },
             {type:_GROUP_, colSpan: "*", numCols:3,  width:"100%", colSizes:["33%", "34%", "33%"],
                 containerCssClass:"ZaHomeInfoPanel",items:[
                 {type:_GROUP_, containerCssClass:"ZaHomePanelPage", cssStyle:"overflow:hidden", colSizes:["auto"], items:[
