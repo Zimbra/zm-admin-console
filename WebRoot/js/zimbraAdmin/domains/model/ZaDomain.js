@@ -294,6 +294,14 @@ ZaDomain.A_zimbraSamlSpSigningKey = "zimbraSamlSpSigningKey";
 ZaDomain.A_zimbraSamlSpSigningCertificate = "zimbraSamlSpSigningCertificate";
 ZaDomain.A_zimbraSamlSpSigningAlgorithm = "zimbraSamlSpSigningAlgorithm";
 
+// sso on mobile app
+ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled = "zimbraMockMobileSignInThroughIdPEnabled";
+ZaDomain.A_zimbraMockIssuerOrDiscoveryURL = "zimbraMockIssuerOrDiscoveryURL";
+ZaDomain.A_zimbraMockClientID = "zimbraMockClientID";
+ZaDomain.A_zimbraMockScopes = "zimbraMockScopes";
+ZaDomain.A_zimbraMockAccountMatchingClaim = "zimbraMockAccountMatchingClaim";
+ZaDomain.A_zimbraMockMinAppVersion = "zimbraMockMinAppVersion";
+
 // csrf check
 ZaDomain.A_zimbraCsrfAllowedRefererHosts = "zimbraCsrfAllowedRefererHosts";
 
@@ -953,6 +961,36 @@ function(tmpObj, newDomain) {
             attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraCsrfAllowedRefererHosts]);
             attr.setAttribute("n", ZaDomain.A_zimbraCsrfAllowedRefererHosts);
         }
+    }
+
+    if(tmpObj.attrs[ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled]){
+        attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled]);
+        attr.setAttribute("n", ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled);
+    }
+
+    if(tmpObj.attrs[ZaDomain.A_zimbraMockIssuerOrDiscoveryURL]){
+        attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraMockIssuerOrDiscoveryURL]);
+        attr.setAttribute("n", ZaDomain.A_zimbraMockIssuerOrDiscoveryURL);
+    }
+
+    if(tmpObj.attrs[ZaDomain.A_zimbraMockClientID]){
+        attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraMockClientID]);
+        attr.setAttribute("n", ZaDomain.A_zimbraMockClientID);
+    }
+
+    if(tmpObj.attrs[ZaDomain.A_zimbraMockScopes]){
+        attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraMockScopes]);
+        attr.setAttribute("n", ZaDomain.A_zimbraMockScopes);
+    }
+
+    if(tmpObj.attrs[ZaDomain.A_zimbraMockAccountMatchingClaim]){
+        attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraMockAccountMatchingClaim]);
+        attr.setAttribute("n", ZaDomain.A_zimbraMockAccountMatchingClaim);
+    }
+
+    if(tmpObj.attrs[ZaDomain.A_zimbraMockMinAppVersion]){
+        attr = soapDoc.set("a", tmpObj.attrs[ZaDomain.A_zimbraMockMinAppVersion]);
+        attr.setAttribute("n", ZaDomain.A_zimbraMockMinAppVersion);
     }
 
     if(tmpObj.attrs[ZaDomain.A_zimbraReverseProxyClientCertMode]){
@@ -2942,6 +2980,15 @@ ZaDomain.myXModel = {
 		{ id: ZaDomain.A_zimbraSamlSpSigningKey, ref: "attrs/" + ZaDomain.A_zimbraSamlSpSigningKey, type: _COS_STRING_ },
 		{ id: ZaDomain.A_zimbraSamlSpSigningCertificate, ref: "attrs/" + ZaDomain.A_zimbraSamlSpSigningCertificate, type: _COS_STRING_ },
 		{ id: ZaDomain.A_zimbraSamlSpSigningAlgorithm, ref: "attrs/" + ZaDomain.A_zimbraSamlSpSigningAlgorithm, type: _COS_ENUM_, choices: ZaSettings.samlSigningAlgorithmChoices },
+
+		// sso on mobile app
+		{ id: ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled, ref: "attrs/" + ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled, type: _ENUM_, choices: ZaModel.BOOLEAN_CHOICES },
+		{ id: ZaDomain.A_zimbraMockIssuerOrDiscoveryURL, ref: "attrs/" + ZaDomain.A_zimbraMockIssuerOrDiscoveryURL, type: _COS_STRING_ },
+		{ id: ZaDomain.A_zimbraMockClientID, ref: "attrs/" + ZaDomain.A_zimbraMockClientID, type: _COS_STRING_ },
+		{ id: ZaDomain.A_zimbraMockScopes, ref: "attrs/" + ZaDomain.A_zimbraMockScopes, type: _COS_STRING_ },
+		{ id: ZaDomain.A_zimbraMockAccountMatchingClaim, ref: "attrs/" + ZaDomain.A_zimbraMockAccountMatchingClaim, type: _COS_STRING_ },
+		{ id: ZaDomain.A_zimbraMockMinAppVersion, ref: "attrs/" + ZaDomain.A_zimbraMockMinAppVersion, type: _COS_STRING_ },
+
 		// csrf check
 		{ id: ZaDomain.A_zimbraCsrfAllowedRefererHosts, ref: "attrs/" + ZaDomain.A_zimbraCsrfAllowedRefererHosts, type: _LIST_, listItem: { type: _STRING_ } },
 		// web client authentication

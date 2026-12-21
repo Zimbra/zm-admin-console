@@ -396,7 +396,12 @@ GlobalConfigXFormView.AUTH_TAB_ATTRS = [ ZaGlobalConfig.A_zimbraSpnegoAuthEnable
         ZaGlobalConfig.A_zimbraCsrfAllowedRefererHosts,
         ZaGlobalConfig.A_zimbraSamlSpSigningKey,
         ZaGlobalConfig.A_zimbraSamlSpSigningCertificate,
-        ZaGlobalConfig.A_zimbraSamlSpSigningAlgorithm
+        ZaGlobalConfig.A_zimbraSamlSpSigningAlgorithm,
+        ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL,
+        ZaGlobalConfig.A_zimbraMockClientID,
+        ZaGlobalConfig.A_zimbraMockScopes,
+        ZaGlobalConfig.A_zimbraMockAccountMatchingClaim,
+        ZaGlobalConfig.A_zimbraMockMinAppVersion
      ];
 
 GlobalConfigXFormView.AUTH_TAB_RIGHTS = [];
@@ -1910,6 +1915,42 @@ GlobalConfigXFormView.myXFormModifier = function(xFormObject, entry) {
                                 width: "220px"
                             }
                         ]
+                    }
+                ]
+            },
+            {
+                type: _ZA_TOP_GROUPER_,
+                label: ZaMsg.NAD_NativeMobileApp_AuthVia3rdParthIdp,
+                items: [
+                    {
+                        ref: ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL,
+                        type: _TEXTFIELD_,
+                        width: "220px",
+                        label: ZaMsg.LBL_zimbraMockIssuerOrDiscoveryURL
+                    },
+                    {
+                        ref: ZaGlobalConfig.A_zimbraMockClientID,
+                        type: _TEXTFIELD_,
+                        width: "220px",
+                        label: ZaMsg.LBL_zimbraMockClientID
+                    },
+                    {
+                        ref: ZaGlobalConfig.A_zimbraMockScopes,
+                        type: _TEXTFIELD_,
+                        width: "220px",
+                        label: ZaMsg.LBL_zimbraMockScopes
+                    },
+                    {
+                        ref: ZaGlobalConfig.A_zimbraMockAccountMatchingClaim,
+                        type: _TEXTFIELD_,
+                        width: "220px",
+                        label: ZaMsg.LBL_zimbraMockAccountMatchingClaim
+                    },
+                    {
+                        ref: ZaGlobalConfig.A_zimbraMockMinAppVersion,
+                        type: _TEXTFIELD_,
+                        width: "220px",
+                        label: ZaMsg.LBL_zimbraMockMinAppVersion
                     }
                 ]
             } ]

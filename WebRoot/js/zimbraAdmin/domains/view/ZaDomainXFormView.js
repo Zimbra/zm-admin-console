@@ -1630,6 +1630,93 @@ ZaDomainXFormView.myXFormModifier = function(xFormObject,entry) {
                             onChange: ZaDomainXFormView.onFormFieldChanged
                         }
                     ]
+                },
+                {
+                    type: _ZA_TOP_GROUPER_,
+                    label: ZaMsg.NAD_NativeMobileApp_AuthVia3rdParthIdp,
+                    colSpan: "*",
+                    visibilityChecks: [
+                        [
+                            ZATopGrouper_XFormItem.isGroupVisible,
+                            [
+                                ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled,
+                                ZaDomain.A_zimbraMockIssuerOrDiscoveryURL,
+                                ZaDomain.A_zimbraMockClientID,
+                                ZaDomain.A_zimbraMockScopes,
+                                ZaDomain.A_zimbraMockAccountMatchingClaim,
+                                ZaDomain.A_zimbraMockMinAppVersion
+                            ]
+                        ]
+                    ],
+                    items: [
+                        {
+                            ref: ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled,
+                            useParentTable: false,
+                            type: _CHECKBOX_,
+                            trueValue: "TRUE",
+                            falseValue: "FALSE",
+                            resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                            msgName: ZaMsg.MSG_zimbraMockMobileSignInThroughIdPEnabled,
+                            label: ZaMsg.LBL_zimbraMockMobileSignInThroughIdPEnabled,
+                            labelLocation: _LEFT_,
+                            onChange: ZaDomainXFormView.onFormFieldChanged
+                        },
+                        {
+                            ref: ZaDomain.A_zimbraMockIssuerOrDiscoveryURL,
+                            useParentTable: false,
+                            colSpan: 2,
+                            type: _SUPER_TEXTFIELD_,
+                            textFieldWidth: "220px",
+                            resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                            msgName: ZaMsg.LBL_zimbraMockIssuerOrDiscoveryURL,
+                            txtBoxLabel: ZaMsg.LBL_zimbraMockIssuerOrDiscoveryURL,
+                            onChange: ZaDomainXFormView.onFormFieldChanged
+                        },
+                        {
+                            ref: ZaDomain.A_zimbraMockClientID,
+                            useParentTable: false,
+                            colSpan: 2,
+                            type: _SUPER_TEXTFIELD_,
+                            textFieldWidth: "220px",
+                            resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                            msgName: ZaMsg.LBL_zimbraMockClientID,
+                            txtBoxLabel: ZaMsg.LBL_zimbraMockClientID,
+                            onChange: ZaDomainXFormView.onFormFieldChanged
+                        },
+                        {
+                            ref: ZaDomain.A_zimbraMockScopes,
+                            useParentTable: false,
+                            colSpan: 2,
+                            type: _SUPER_TEXTFIELD_,
+                            textFieldWidth: "220px",
+                            resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                            msgName: ZaMsg.LBL_zimbraMockScopes,
+                            txtBoxLabel: ZaMsg.LBL_zimbraMockScopes,
+                            onChange: ZaDomainXFormView.onFormFieldChanged
+                        },
+                        {
+                            ref: ZaDomain.A_zimbraMockAccountMatchingClaim,
+                            useParentTable: false,
+                            colSpan: 2,
+                            type: _SUPER_TEXTFIELD_,
+                            textFieldWidth: "220px",
+                            resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                            msgName: ZaMsg.LBL_zimbraMockAccountMatchingClaim,
+                            txtBoxLabel: ZaMsg.LBL_zimbraMockAccountMatchingClaim,
+                            onChange: ZaDomainXFormView.onFormFieldChanged
+                        },
+                        {
+                            ref: ZaDomain.A_zimbraMockMinAppVersion,
+                            useParentTable: false,
+                            colSpan: 2,
+                            type: _SUPER_TEXTFIELD_,
+                            textFieldWidth: "220px",
+                            resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                            msgName: ZaMsg.LBL_zimbraMockMinAppVersion,
+                            txtBoxLabel: ZaMsg.LBL_zimbraMockMinAppVersion,
+                            onChange: ZaDomainXFormView.onFormFieldChanged
+                        }
+                    ]
                 }
 			]
 		};

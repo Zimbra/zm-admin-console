@@ -1605,6 +1605,60 @@ ZaNewDomainXWizard.myXFormModifier = function(xFormObject, entry) {
                                         ]
                                     }
                                 ]
+                            },
+                            { type:_ZAWIZ_TOP_GROUPER_, label: ZaMsg.NAD_NativeMobileApp_AuthVia3rdParthIdp, colSpan:"*",
+                                items: [
+                                    {
+                                        ref: ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled,
+                                        type: _CHECKBOX_,
+                                        trueValue: "TRUE",
+                                        falseValue: "FALSE",
+                                        resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                                        msgName: ZaMsg.MSG_zimbraMockMobileSignInThroughIdPEnabled,
+                                        label: ZaMsg.LBL_zimbraMockMobileSignInThroughIdPEnabled,
+                                        labelLocation: _LEFT_
+                                    },
+                                    {
+                                        ref: ZaDomain.A_zimbraMockIssuerOrDiscoveryURL,
+                                        type: _SUPERWIZ_TEXTFIELD_,
+                                        textFieldWidth: "250px",
+                                        resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                                        msgName: ZaMsg.LBL_zimbraMockIssuerOrDiscoveryURL,
+                                        txtBoxLabel: ZaMsg.LBL_zimbraMockIssuerOrDiscoveryURL
+                                    },
+                                    {
+                                        ref: ZaDomain.A_zimbraMockClientID,
+                                        type: _SUPERWIZ_TEXTFIELD_,
+                                        textFieldWidth: "250px",
+                                        resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                                        msgName: ZaMsg.LBL_zimbraMockClientID,
+                                        txtBoxLabel: ZaMsg.LBL_zimbraMockClientID
+                                    },
+                                    {
+                                        ref: ZaDomain.A_zimbraMockScopes,
+                                        type: _SUPERWIZ_TEXTFIELD_,
+                                        textFieldWidth: "250px",
+                                        resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                                        msgName: ZaMsg.LBL_zimbraMockScopes,
+                                        txtBoxLabel: ZaMsg.LBL_zimbraMockScopes
+                                    },
+                                    {
+                                        ref: ZaDomain.A_zimbraMockAccountMatchingClaim,
+                                        type: _SUPERWIZ_TEXTFIELD_,
+                                        textFieldWidth: "250px",
+                                        resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                                        msgName: ZaMsg.LBL_zimbraMockAccountMatchingClaim,
+                                        txtBoxLabel: ZaMsg.LBL_zimbraMockAccountMatchingClaim
+                                    },
+                                    {
+                                        ref: ZaDomain.A_zimbraMockMinAppVersion,
+                                        type: _SUPERWIZ_TEXTFIELD_,
+                                        textFieldWidth: "250px",
+                                        resetToSuperLabel: ZaMsg.NAD_ResetToGlobal,
+                                        msgName: ZaMsg.LBL_zimbraMockMinAppVersion,
+                                        txtBoxLabel: ZaMsg.LBL_zimbraMockMinAppVersion
+                                    }
+                                ]
                             }
 					]
 				},

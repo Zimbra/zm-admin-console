@@ -215,6 +215,13 @@ ZaGlobalConfig.A_zimbraSamlSpSigningKey = "zimbraSamlSpSigningKey";
 ZaGlobalConfig.A_zimbraSamlSpSigningCertificate = "zimbraSamlSpSigningCertificate";
 ZaGlobalConfig.A_zimbraSamlSpSigningAlgorithm = "zimbraSamlSpSigningAlgorithm";
 
+// sso on mobile app
+ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL = "zimbraMockIssuerOrDiscoveryURL";
+ZaGlobalConfig.A_zimbraMockClientID = "zimbraMockClientID";
+ZaGlobalConfig.A_zimbraMockScopes = "zimbraMockScopes";
+ZaGlobalConfig.A_zimbraMockAccountMatchingClaim = "zimbraMockAccountMatchingClaim";
+ZaGlobalConfig.A_zimbraMockMinAppVersion = "zimbraMockMinAppVersion";
+
 // csrf check
 ZaGlobalConfig.A_zimbraCsrfRefererCheckEnabled = "zimbraCsrfRefererCheckEnabled";
 ZaGlobalConfig.A_zimbraCsrfAllowedRefererHosts = "zimbraCsrfAllowedRefererHosts";
@@ -697,6 +704,14 @@ ZaGlobalConfig.myXModel = {
 		{ id: ZaGlobalConfig.A_zimbraSamlSpSigningKey, ref: "attrs/" + ZaGlobalConfig.A_zimbraSamlSpSigningKey, type: _STRING_ },
 		{ id: ZaGlobalConfig.A_zimbraSamlSpSigningCertificate, ref: "attrs/" + ZaGlobalConfig.A_zimbraSamlSpSigningCertificate, type: _STRING_ },
 		{ id: ZaGlobalConfig.A_zimbraSamlSpSigningAlgorithm, ref: "attrs/" + ZaGlobalConfig.A_zimbraSamlSpSigningAlgorithm, type: _ENUM_, choices: ZaSettings.samlSigningAlgorithmChoices },
+
+		// sso on mobile app
+		{ id: ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL, type: _STRING_ },
+		{ id: ZaGlobalConfig.A_zimbraMockClientID, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockClientID, type: _STRING_ },
+		{ id: ZaGlobalConfig.A_zimbraMockScopes, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockScopes, type: _STRING_ },
+		{ id: ZaGlobalConfig.A_zimbraMockAccountMatchingClaim, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockAccountMatchingClaim, type: _STRING_ },
+		{ id: ZaGlobalConfig.A_zimbraMockMinAppVersion, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockMinAppVersion, type: _STRING_ },
+
 		// csrf check
 		{ id: ZaGlobalConfig.A_zimbraCsrfRefererCheckEnabled, ref: "attrs/" + ZaGlobalConfig.A_zimbraCsrfRefererCheckEnabled, type: _ENUM_, choices: ZaModel.BOOLEAN_CHOICES },
 		{ id: ZaGlobalConfig.A_zimbraCsrfAllowedRefererHosts, ref: "attrs/" + ZaGlobalConfig.A_zimbraCsrfAllowedRefererHosts, type: _LIST_, listItem: { type: _STRING_ } },
