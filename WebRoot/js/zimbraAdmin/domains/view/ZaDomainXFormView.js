@@ -697,6 +697,33 @@ ZaDomainXFormView.updateUserQuota = function(params, resp) {
     }
 }
 
+ZaDomainXFormView.mobileSignInThroughIdPCheckboxListener = function(elementValue, instanceValue, event) {
+    // A value fetched from a server
+    var domainController = ZaApp.getInstance().getCurrentController();
+    var originalValue = domainController._currentObject.attrs[ZaDomain.A_zimbraMockMobileSignInThroughIdPEnabled];
+
+    if (originalValue === "TRUE" && elementValue === "FALSE") {
+        ZaApp.getInstance().dialogs["confirmMessageDialog2"].setMessage(ZaMsg.Q_zimbraMockMobileSignInThroughIdPEnabled);
+        ZaApp.getInstance().dialogs["confirmMessageDialog2"].registerCallback(DwtDialog.YES_BUTTON,
+            ZaDomainXFormView.mobileSignInThroughIdPConfirmationYesButtonListener.bind(this, elementValue, event), this, null);
+        ZaApp.getInstance().dialogs["confirmMessageDialog2"].registerCallback(DwtDialog.NO_BUTTON,
+            ZaDomainXFormView.mobileSignInThroughIdPConfirmationNoButtonListener.bind(this, instanceValue), this, null);
+        ZaApp.getInstance().dialogs["confirmMessageDialog2"].popup();
+    } else {
+        this.getForm().itemChanged(this, elementValue, event);
+    }
+}
+
+ZaDomainXFormView.mobileSignInThroughIdPConfirmationYesButtonListener = function(elementValue, event) {
+    this.getForm().itemChanged(this, elementValue, event);
+    ZaApp.getInstance().dialogs["confirmMessageDialog2"].popdown();
+}
+
+ZaDomainXFormView.mobileSignInThroughIdPConfirmationNoButtonListener = function() {
+    this.updateElement("TRUE");
+    ZaApp.getInstance().dialogs["confirmMessageDialog2"].popdown();
+}
+
 ZaDomainXFormView.GAL_TAB_ATTRS = [ZaDomain.A_zimbraGalMode,ZaDomain.A_zimbraGalMaxResults,ZaDomain.A_GalLdapFilter,
 	ZaDomain.A_zimbraGalAutoCompleteLdapFilter,ZaDomain.A_GalLdapSearchBase,ZaDomain.A_GalLdapURL,ZaDomain.A_GalLdapBindDn];
 ZaDomainXFormView.GAL_TAB_RIGHTS = [];
@@ -1644,7 +1671,8 @@ ZaDomainXFormView.myXFormModifier = function(xFormObject,entry) {
                                 ZaDomain.A_zimbraMockClientID,
                                 ZaDomain.A_zimbraMockScopes,
                                 ZaDomain.A_zimbraMockAccountMatchingClaim,
-                                ZaDomain.A_zimbraMockMinAppVersion
+                                ZaDomain.A_zimbraMockMinAppVersion,
+                                ZaDomain.A_zimbraMockRedirectAddress
                             ]
                         ]
                     ],
@@ -1659,7 +1687,10 @@ ZaDomainXFormView.myXFormModifier = function(xFormObject,entry) {
                             msgName: ZaMsg.MSG_zimbraMockMobileSignInThroughIdPEnabled,
                             label: ZaMsg.LBL_zimbraMockMobileSignInThroughIdPEnabled,
                             labelLocation: _LEFT_,
-                            onChange: ZaDomainXFormView.onFormFieldChanged
+                            onChange: ZaDomainXFormView.onFormFieldChanged,
+                            elementChanged: function(elementValue, instanceValue, event) {
+                                ZaDomainXFormView.mobileSignInThroughIdPCheckboxListener.call(this, elementValue, instanceValue, event);
+                            }
                         },
                         {
                             ref: ZaDomain.A_zimbraMockIssuerOrDiscoveryURL,
@@ -1715,6 +1746,14 @@ ZaDomainXFormView.myXFormModifier = function(xFormObject,entry) {
                             msgName: ZaMsg.LBL_zimbraMockMinAppVersion,
                             txtBoxLabel: ZaMsg.LBL_zimbraMockMinAppVersion,
                             onChange: ZaDomainXFormView.onFormFieldChanged
+                        },
+                        {
+                            ref: ZaDomain.A_zimbraMockRedirectAddress,
+                            type: _TEXTFIELD_,
+                            label: ZaMsg.LBL_zimbraMockRedirectAddress,
+                            width: "220px",
+                            onChange: ZaDomainXFormView.onFormFieldChanged,
+                            enableDisableChecks: false
                         }
                     ]
                 }
