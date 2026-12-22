@@ -441,3 +441,146 @@ ZaNativeMobileAppSessionListView.compareLastUsedDesc = function(a, b) {
 	if (al > bl) return -1;
 	return 0;
 };
+
+
+/**
+ * Creates ZaNativeMobileAppAuthThroughIdP.
+ * @class
+ * This class is used for native mobile app auth connection check
+ *
+ */
+ZaNativeMobileAppAuthThroughIdP = function() {
+	// do nothing
+};
+
+ZaNativeMobileAppAuthThroughIdP.instance = null;
+
+ZaNativeMobileAppAuthThroughIdP.getInstance = function() {
+	if(!ZaNativeMobileAppAuthThroughIdP.instance) {
+		ZaNativeMobileAppAuthThroughIdP.instance = new ZaNativeMobileAppAuthThroughIdP();
+	}
+	return ZaNativeMobileAppAuthThroughIdP.instance;
+};
+
+ZaNativeMobileAppAuthThroughIdP.prototype.constructor = ZaNativeMobileAppAuthThroughIdP;
+
+ZaNativeMobileAppAuthThroughIdP.prototype.resultCache = {};
+
+ZaNativeMobileAppAuthThroughIdP.prototype.checkConnectionButtonListener = function(caller) {
+	var form = caller.getForm();
+	var instanceType = caller.getInstance().type;
+	var domainId = instanceType === "domain" ? caller.getInstance().id : null;
+	var issuer = form.getInstanceValue(ZaDomain.A_zimbraMockIssuerOrDiscoveryURL);
+	var clientId = form.getInstanceValue(ZaDomain.A_zimbraMockClientID);
+	var scopes = form.getInstanceValue(ZaDomain.A_zimbraMockScopes);
+	var accountMatchingClaims = form.getInstanceValue(ZaDomain.A_zimbraMockAccountMatchingClaim);
+
+
+	// Call SOAP API
+	// dummy code
+	var soapDoc;
+	var attribute = [
+		ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL,
+		ZaGlobalConfig.A_zimbraMockClientID,
+		ZaGlobalConfig.A_zimbraMockScopes,
+		ZaGlobalConfig.A_zimbraMockAccountMatchingClaim,
+		ZaGlobalConfig.A_zimbraMockMinAppVersion
+	];
+	if (instanceType === "domain") {
+		soapDoc = AjxSoapDoc.create("GetDomainRequest", ZaZimbraAdmin.URN, null);
+		soapDoc.setMethodAttribute("attr", attribute.join(","));
+		var elBy = soapDoc.set("domain", domainId);
+		elBy.setAttribute("by", "id");
+	} else {
+		soapDoc = AjxSoapDoc.create("GetConfigRequest", ZaZimbraAdmin.URN, null);
+		var attr = soapDoc.set("a", "");
+		attr.setAttribute("n", "zimbraMockAccountMatchingClaim");
+	}
+
+	var callbackParams = {
+		caller: caller,
+		instanceType: instanceType,
+		domainId: domainId,
+		issuer: issuer,
+		clientId: clientId,
+		scopes: scopes,
+		accountMatchingClaims: accountMatchingClaims
+	};
+	var responseCallback = new AjxCallback(this, this.handleCheckConnectionResponse, callbackParams);
+
+	var csfeParams = new Object();
+	csfeParams.soapDoc = soapDoc;
+	csfeParams.asyncMode = true;
+	csfeParams.callback = responseCallback;
+	var reqMgrParams = {
+		controller: ZaApp.getInstance().getCurrentController()
+	}
+
+	caller.setElementEnabled(false)
+	ZaRequestMgr.invoke(csfeParams, reqMgrParams);
+};
+
+ZaNativeMobileAppAuthThroughIdP.prototype.handleCheckConnectionResponse = function(params, response) {
+	// Enable button
+	var caller = params.caller;
+	caller.setElementEnabled(true)
+
+	var respObj = response && response._data;
+	if (!respObj) {
+		ZaApp.getInstance().dialogs["errorDialog"].setMessage(ZaMsg.ERROR_RECEIVED_EMPTY_RESPONSE, null,
+			DwtMessageDialog.CRITICAL_STYLE, ZabMsg.zimbraAdminTitle);
+		ZaApp.getInstance().dialogs["errorDialog"].popup();
+		return;
+	} else if (response.isException()) {
+		ZaApp.getInstance().getCurrentController()._handleException(response.getException(),
+			"ZaNativeMobileApp.prototype.handleCheckConnectionResponse", null, false);
+		return;
+	} else if (!respObj.Body || (!respObj.Body.GetConfigResponse && !respObj.Body.GetDomainResponse)) {
+		ZaApp.getInstance().dialogs["errorDialog"].setMessage(ZaMsg.ERROR_RECEIVED_EMPTY_RESPONSE, null,
+			DwtMessageDialog.CRITICAL_STYLE, ZabMsg.zimbraAdminTitle);
+		ZaApp.getInstance().dialogs["errorDialog"].popup();
+		return;
+	}
+
+	var response = respObj.Body.GetConfigResponse || respObj.Body.GetDomainResponse;
+	var result = "DONE on " + (params.domainId || "globalConfig")
+	this.resultCache[params.domainId || "globalConfig"] = {
+		result: result,
+		issuer: params.issuer,
+		clientId: params.clientId,
+		scopes: params.scopes,
+		accountMatchingClaims: params.accountMatchingClaims
+	};
+	caller.getForm().setInstanceValue(result, ZaDomain.A2_mobileAppAuthConnectionCheckResult);
+	caller.getForm().refresh();
+};
+
+ZaNativeMobileAppAuthThroughIdP.prototype.getResult = function(caller) {
+	var result = caller.getForm().getInstanceValue(ZaDomain.A2_mobileAppAuthConnectionCheckResult);
+	if (!result) {
+		var instanceType = caller.getInstance().type;
+		var domainId = instanceType === "domain" ? caller.getInstance().id : null;
+		var form = caller.getForm();
+		var issuer = form.getInstanceValue(ZaDomain.A_zimbraMockIssuerOrDiscoveryURL);
+		var clientId = form.getInstanceValue(ZaDomain.A_zimbraMockClientID);
+		var scopes = form.getInstanceValue(ZaDomain.A_zimbraMockScopes);
+		var accountMatchingClaims = form.getInstanceValue(ZaDomain.A_zimbraMockAccountMatchingClaim);
+
+		// Use cache if all values of the related attributes are the same as the ones used at connection check
+		var candidate = this.resultCache[domainId || "globalConfig"];
+		if (candidate &&
+			candidate.issuer === issuer &&
+			candidate.clientId === clientId &&
+			candidate.scopes === scopes &&
+			candidate.accountMatchingClaims === accountMatchingClaims
+		) {
+			result = candidate.result;
+			// refresh is unnecessary
+			caller.getForm().setInstanceValue(result, ZaDomain.A2_mobileAppAuthConnectionCheckResult);
+		} else if (candidate) {
+			// Remove from cache because any of the related attributes has been updated
+			delete this.resultCache[domainId || "globalConfig"];
+		}
+	}
+	return result || ZaMsg.LBL_mobileSingInThroughIdP_resultNotObtained;
+};

@@ -302,6 +302,7 @@ ZaDomain.A_zimbraMockScopes = "zimbraMockScopes";
 ZaDomain.A_zimbraMockAccountMatchingClaim = "zimbraMockAccountMatchingClaim";
 ZaDomain.A_zimbraMockMinAppVersion = "zimbraMockMinAppVersion";
 ZaDomain.A_zimbraMockRedirectAddress = "zimbraMockRedirectAddress";
+ZaDomain.A2_mobileAppAuthConnectionCheckResult = "mobileAppAuthConnectionCheckResult";
 
 // csrf check
 ZaDomain.A_zimbraCsrfAllowedRefererHosts = "zimbraCsrfAllowedRefererHosts";
@@ -2990,6 +2991,7 @@ ZaDomain.myXModel = {
 		{ id: ZaDomain.A_zimbraMockAccountMatchingClaim, ref: "attrs/" + ZaDomain.A_zimbraMockAccountMatchingClaim, type: _COS_STRING_ },
 		{ id: ZaDomain.A_zimbraMockMinAppVersion, ref: "attrs/" + ZaDomain.A_zimbraMockMinAppVersion, type: _COS_STRING_ },
 		{ id: ZaDomain.A_zimbraMockRedirectAddress, ref: "attrs/" + ZaDomain.A_zimbraMockRedirectAddress, type:_STRING_ },
+		{ id: ZaDomain.A2_mobileAppAuthConnectionCheckResult, ref: ZaDomain.A2_mobileAppAuthConnectionCheckResult, type:_STRING_ },
 
 		// csrf check
 		{ id: ZaDomain.A_zimbraCsrfAllowedRefererHosts, ref: "attrs/" + ZaDomain.A_zimbraCsrfAllowedRefererHosts, type: _LIST_, listItem: { type: _STRING_ } },

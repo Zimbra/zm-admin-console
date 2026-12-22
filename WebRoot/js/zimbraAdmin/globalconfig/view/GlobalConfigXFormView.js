@@ -1923,6 +1923,35 @@ GlobalConfigXFormView.myXFormModifier = function(xFormObject, entry) {
                 label: ZaMsg.NAD_NativeMobileApp_AuthVia3rdParthIdp,
                 items: [
                     {
+                        type : _GROUP_,
+                        colSpan: 2,
+                        numCols: 1,
+                        items: [
+                            {
+                                type: _OUTPUT_,
+                                value: ZaMsg.LBL_mobileSingInThroughIdP_ConnectionCheck,
+                                cssStyle: "padding:5px 10px;"
+                            },
+                            {
+                                type : _DWT_BUTTON_,
+                                label : ZaMsg.LBL_mobileSingInThroughIdP_CheckConnectionButton,
+                                width: "fit-content",
+                                cssStyle: "padding-left: 10px;",
+                                onActivate : "ZaNativeMobileAppAuthThroughIdP.getInstance().checkConnectionButtonListener(this)"
+                            },
+                            {
+                                ref: ZaGlobalConfig.A2_mobileAppAuthConnectionCheckResult,
+                                type: _OUTPUT_,
+                                cssStyle: "padding:5px 10px;",
+                                getDisplayValue: function() {
+                                    return ZaNativeMobileAppAuthThroughIdP.getInstance().getResult(this)
+                                },
+                                visibilityChecks: [[XForm.checkInstanceValueNotEmty, ZaGlobalConfig.A2_mobileAppAuthConnectionCheckResult]],
+                                visibilityChangeEventSources: [ZaGlobalConfig.A2_mobileAppAuthConnectionCheckResult]
+                            }
+                        ]
+                    },
+                    {
                         ref: ZaGlobalConfig.A_zimbraMockIssuerOrDiscoveryURL,
                         type: _TEXTFIELD_,
                         width: "220px",

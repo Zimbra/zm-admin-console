@@ -221,6 +221,7 @@ ZaGlobalConfig.A_zimbraMockClientID = "zimbraMockClientID";
 ZaGlobalConfig.A_zimbraMockScopes = "zimbraMockScopes";
 ZaGlobalConfig.A_zimbraMockAccountMatchingClaim = "zimbraMockAccountMatchingClaim";
 ZaGlobalConfig.A_zimbraMockMinAppVersion = "zimbraMockMinAppVersion";
+ZaGlobalConfig.A2_mobileAppAuthConnectionCheckResult = "mobileAppAuthConnectionCheckResult";
 
 // csrf check
 ZaGlobalConfig.A_zimbraCsrfRefererCheckEnabled = "zimbraCsrfRefererCheckEnabled";
@@ -711,6 +712,7 @@ ZaGlobalConfig.myXModel = {
 		{ id: ZaGlobalConfig.A_zimbraMockScopes, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockScopes, type: _STRING_ },
 		{ id: ZaGlobalConfig.A_zimbraMockAccountMatchingClaim, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockAccountMatchingClaim, type: _STRING_ },
 		{ id: ZaGlobalConfig.A_zimbraMockMinAppVersion, ref: "attrs/" + ZaGlobalConfig.A_zimbraMockMinAppVersion, type: _STRING_ },
+		{ id: ZaGlobalConfig.A2_mobileAppAuthConnectionCheckResult, ref: ZaGlobalConfig.A2_mobileAppAuthConnectionCheckResult, type:_STRING_ },
 
 		// csrf check
 		{ id: ZaGlobalConfig.A_zimbraCsrfRefererCheckEnabled, ref: "attrs/" + ZaGlobalConfig.A_zimbraCsrfRefererCheckEnabled, type: _ENUM_, choices: ZaModel.BOOLEAN_CHOICES },
