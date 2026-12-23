@@ -38,6 +38,9 @@ ZaNativeMobileApp.A2_deviceId = "deviceId";
 ZaNativeMobileApp.A2_deviceName = "deviceName";
 ZaNativeMobileApp.A2_created = "created";
 ZaNativeMobileApp.A2_lastUsed = "lastUsed";
+ZaNativeMobileApp.A2_os = "os";
+ZaNativeMobileApp.A2_appVersion = "appVersion";
+ZaNativeMobileApp.A2_status = "status";
 
 ZaNativeMobileApp.initializeSessionList = function() {
 	if (!this.getForm().getInstanceValue(ZaAccount.A2_nativeMobileAppSessions)) {
@@ -183,13 +186,19 @@ ZaNativeMobileAppSessionListView.prototype.toString = function() {
 
 ZaNativeMobileAppSessionListView.getSessionListHeader = function() {
 	var headers = [
-		new ZaListHeaderItem(ZaNativeMobileApp.A2_deviceName, ZaMsg.LBL_NativeMobileAppSessionDeviceName, null, "250px", 1,
+		new ZaListHeaderItem(ZaNativeMobileApp.A2_deviceName, ZaMsg.LBL_NativeMobileAppSessionDeviceName, null, "150px", 1,
 			ZaNativeMobileApp.A2_deviceName, true, true),
 		new ZaListHeaderItem(ZaNativeMobileApp.A2_deviceId, ZaMsg.LBL_NativeMobileAppSessionDeviceId, null, "250px", 2,
 			ZaNativeMobileApp.A2_deviceId, true, true),
-		new ZaListHeaderItem(ZaNativeMobileApp.A2_created, ZaMsg.LBL_NativeMobileAppSessionCreated, null, "250px", 3,
+		new ZaListHeaderItem(ZaNativeMobileApp.A2_os, ZaMsg.LBL_NativeMobileAppSessionOS, null, "100px", 3,
+			ZaNativeMobileApp.A2_os, true, true),
+		new ZaListHeaderItem(ZaNativeMobileApp.A2_appVersion, ZaMsg.LBL_NativeMobileAppSessionAppVersion, null, "100xp", 4,
+			ZaNativeMobileApp.A2_appVersion, true, true),
+		new ZaListHeaderItem(ZaNativeMobileApp.A2_status, ZaMsg.LBL_NativeMobileAppSessionStatus, null, "100px", 5,
+			ZaNativeMobileApp.A2_status, true, true),
+		new ZaListHeaderItem(ZaNativeMobileApp.A2_created, ZaMsg.LBL_NativeMobileAppSessionCreated, null, "200px", 6,
 			ZaNativeMobileApp.A2_created, true, true),
-		new ZaListHeaderItem(ZaNativeMobileApp.A2_lastUsed, ZaMsg.LBL_NativeMobileAppSessionLastUsed, null, "auto", 4,
+		new ZaListHeaderItem(ZaNativeMobileApp.A2_lastUsed, ZaMsg.LBL_NativeMobileAppSessionLastUsed, null, "auto", 7,
 			ZaNativeMobileApp.A2_lastUsed, true, true)
 	];
 	return headers;
@@ -279,12 +288,20 @@ ZaNativeMobileAppSessionListView.setSessions = function(sessions) {
 	if (sessions) {
 		for (var i = 0; i < sessions.length; i++) {
 			var s = sessions[i];
+			// Dummy code for prototype; remove it after API is updated
+			var regex = /^[0-7]/;
+			s.os = regex.test(s.deviceId) ? 'iOS' : 'Android';
+			s.appVersion = '1.2.' + i ;
+
 			sessionList.push({
 				accountEmail: s.accountEmail,
 				deviceId: s.deviceId,
 				deviceName: s.deviceName,
 				created: parseInt(s.created, 10),
-				lastUsed: parseInt(s.lastUsed, 10)
+				lastUsed: parseInt(s.lastUsed, 10),
+				os: s.os,
+				appVersion: s.appVersion,
+				status: s.status
 			});
 		}
 	}
@@ -442,6 +459,53 @@ ZaNativeMobileAppSessionListView.compareLastUsedDesc = function(a, b) {
 	return 0;
 };
 
+ZaNativeMobileAppSessionListView.compareOsAsc = function(a, b) {
+	var al = a.os.toLowerCase();
+	var bl = b.os.toLowerCase();
+	if (al < bl) return -1;
+	if (al > bl) return 1;
+	return 0;
+};
+
+ZaNativeMobileAppSessionListView.compareOsDesc = function(a, b) {
+	var al = a.os.toLowerCase();
+	var bl = b.os.toLowerCase();
+	if (al < bl) return 1;
+	if (al > bl) return -1;
+	return 0;
+};
+
+ZaNativeMobileAppSessionListView.compareAppVersionAsc = function(a, b) {
+	var al = a.appVersion.toLowerCase();
+	var bl = b.appVersion.toLowerCase();
+	if (al < bl) return -1;
+	if (al > bl) return 1;
+	return 0;
+};
+
+ZaNativeMobileAppSessionListView.compareAppVersionDesc = function(a, b) {
+	var al = a.appVersion.toLowerCase();
+	var bl = b.appVersion.toLowerCase();
+	if (al < bl) return 1;
+	if (al > bl) return -1;
+	return 0;
+};
+
+ZaNativeMobileAppSessionListView.compareStatusAsc = function(a, b) {
+	var al = a.status.toLowerCase();
+	var bl = b.status.toLowerCase();
+	if (al < bl) return -1;
+	if (al > bl) return 1;
+	return 0;
+};
+
+ZaNativeMobileAppSessionListView.compareStatusDesc = function(a, b) {
+	var al = a.status.toLowerCase();
+	var bl = b.status.toLowerCase();
+	if (al < bl) return 1;
+	if (al > bl) return -1;
+	return 0;
+};
 
 /**
  * Creates ZaNativeMobileAppAuthThroughIdP.

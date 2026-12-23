@@ -3914,6 +3914,7 @@ textFieldCssClass:"admin_xform_number_input"}
                     label: ZaMsg.LBL_NativeMobileAppSessions,
                     numCols: 1,
                     colSizes: ["auto"],
+                    // TODO: update visibilityChecks here and child items
                     visibilityChecks: [[ZaItem.hasWritePermission, "all"]],
                     items: [
                         {
@@ -3962,7 +3963,8 @@ textFieldCssClass:"admin_xform_number_input"}
                                         function() {
                                             var inProgress = this.getForm().getInstanceValue(ZaAccount.A2_nativeMobileAppSessionsInProgress);
                                             var sel = this.getForm().getInstanceValue(ZaAccount.A2_nativeMobileAppSessions_Selection);
-                                            return inProgress !== 'TRUE' && sel && sel.length;
+                                            // TODO: check status; "active" only or "active || loggedOut"
+                                            return inProgress !== 'TRUE' && sel && sel.length === 1 && sel[0].status !== "revoked";
                                         }
                                     ]],
                                     enableDisableChangeEventSources: [
@@ -3981,8 +3983,20 @@ textFieldCssClass:"admin_xform_number_input"}
                                     enableDisableChecks: [[
                                         function() {
                                             var inProgress = this.getForm().getInstanceValue(ZaAccount.A2_nativeMobileAppSessionsInProgress);
+                                            if (inProgress === 'TRUE') {
+                                                return false;
+                                            }
                                             var session = this.getForm().getInstanceValue(ZaAccount.A2_nativeMobileAppSessions);
-                                            return inProgress !== 'TRUE' && session && session.length;
+                                            if (!session || !session.length) {
+                                                return false;
+                                            }
+                                            for (var i = 0; i < session.length; i++) {
+                                                // TODO: check status; "active" only or "active || loggedOut"
+                                                if (session[i].status !== "revoked") {
+                                                    return true;
+                                                }
+                                            }
+                                            return false
                                         }
                                     ]],
                                     enableDisableChangeEventSources: [
